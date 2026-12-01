@@ -149,6 +149,9 @@ textarea { resize: vertical; }
 .bar { width: 160px; height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; }
 .bar > div { height: 100%; width: 0; background: linear-gradient(90deg, var(--primary), var(--primary-2)); border-radius: 99px; transition: width 0.4s; }
 .chip { font-size: 0.85rem; padding: 3px 10px; border-radius: 99px; background: color-mix(in srgb, var(--primary) 12%, transparent); color: var(--primary); font-weight: 600; }
+.demo-entry { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); text-align: center; }
+.demo-entry p { margin: 0 0 8px; font-size: 0.9rem; }
+.demo-banner { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; padding: 6px 12px; font-size: 0.88rem; background: color-mix(in srgb, var(--maybe) 18%, var(--surface)); border-bottom: 1px solid var(--maybe); text-align: center; }
 .list-toggle { display: none; }
 
 .layout { flex: 1; display: grid; grid-template-columns: 300px 1fr; min-height: 0; }

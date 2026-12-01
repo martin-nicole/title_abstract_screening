@@ -19,6 +19,10 @@
       <input id="code-input" type="password" autocomplete="off" spellcheck="false" required>
       <button type="submit" class="primary" id="login-btn">Start screening</button>
       <p id="login-error" class="msg error" role="alert" hidden></p>
+      <div id="demo-entry" class="demo-entry">
+        <p class="muted">No access code? Look around with fictional records. Nothing is saved or sent anywhere.</p>
+        <button type="button" class="ghost" id="demo-btn">Try the demo</button>
+      </div>
       <p id="config-warning" class="msg error" hidden>
         This site is not configured yet: set <code>APPS_SCRIPT_URL</code> in <code>config.js</code>.
       </p>
@@ -27,6 +31,10 @@
 
   <!-- App -->
   <div id="app-view" hidden>
+    <div id="demo-banner" class="demo-banner" role="status" hidden>
+      <strong>Demo mode.</strong> Fictional records; your choices stay in this browser tab and are not recorded. Records D7 and D8 show a third assessor's view.
+      <button type="button" id="demo-exit" class="ghost small">Exit demo</button>
+    </div>
     <header class="topbar">
       <button id="list-toggle" type="button" class="ghost list-toggle" aria-expanded="false" aria-controls="sidebar">List</button>
       <strong id="app-title" class="brand">Screening</strong>
@@ -143,6 +151,7 @@
   </div>
 
   <script src="config.js"></script>
+  <script src="demo-records.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

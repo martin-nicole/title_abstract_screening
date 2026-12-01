@@ -50,7 +50,47 @@
 
   /* ---------------- API ---------------- */
 
+  /* ---------------- Demo mode: fictional records, nothing leaves the browser ---------------- */
+
+  const demoEnabled = () => CFG.ENABLE_DEMO !== false && Array.isArray(window.DEMO_RECORDS);
+
+  function demoApi(action, p) {
+    if (action === 'init') {
+      return {
+        ok: true,
+        reviewer: { id: 'DEMO', name: 'Demo reviewer' },
+        records: JSON.parse(JSON.stringify(window.DEMO_RECORDS)),
+        decisions: JSON.parse(JSON.stringify(state.demoDecisions || {})),
+        earlier: JSON.parse(JSON.stringify(window.DEMO_EARLIER || {})),
+      };
+    }
+    if (action === 'save') {
+      // same rules as the real backend
+      if (['Include', 'Maybe', 'Exclude'].indexOf(p.decision) === -1) return { ok: false, error: 'invalid_decision' };
+      if (p.decision === 'Exclude' && !String(p.reason || '').trim()) return { ok: false, error: 'reason_required' };
+      if (p.decision === 'Maybe' && !String(p.note || '').trim()) return { ok: false, error: 'note_required' };
+      state.demoDecisions = state.demoDecisions || {};
+      state.demoDecisions[p.record_id] = { decision: p.decision, reason: p.reason || '', note: p.note || '' };
+      return { ok: true, saved_at: new Date().toISOString() };
+    }
+    return { ok: false, error: 'unknown_action' };
+  }
+
+  function startDemo() {
+    state.demo = true;
+    state.code = 'demo';
+    const res = demoApi('init');
+    state.reviewer = res.reviewer;
+    state.records = res.records;
+    state.decisions = res.decisions;
+    state.earlier = res.earlier;
+    $('demo-banner').hidden = false;
+    loadKeywords();
+    showApp();
+  }
+
   async function api(action, payload) {
+    if (state.demo) return demoApi(action, payload);
     const res = await fetch(CFG.APPS_SCRIPT_URL, {
       method: 'POST',
       // text/plain keeps this a "simple" request (no CORS preflight, which Apps Script can't answer)
@@ -85,6 +125,9 @@
   }
 
   function logout(message) {
+    state.demo = false;
+    state.demoDecisions = {};
+    $('demo-banner').hidden = true;
     state.code = null;
     state.reviewer = null;
     state.records = [];
@@ -492,6 +535,8 @@
   /* ---------------- Wiring ---------------- */
 
   function wire() {
+    $('demo-btn').addEventListener('click', startDemo);
+    $('demo-exit').addEventListener('click', () => logout());
     $('login-form').addEventListener('submit', async (ev) => {
       ev.preventDefault();
       const code = $('code-input').value.trim();
@@ -646,6 +691,11 @@
     $('app-title').textContent = CFG.TITLE;
     wire();
     renderCriteria();
+    $('demo-entry').hidden = !demoEnabled();
+    if (new URLSearchParams(location.search).has('demo') && demoEnabled()) {
+      startDemo();
+      return;
+    }
     if (!isConfigured()) {
       $('config-warning').hidden = false;
       $('login-btn').disabled = true;

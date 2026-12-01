@@ -18,7 +18,8 @@ The GitHub repository contains **only code**. No records, decisions or reviewer 
 | File | Purpose |
 |---|---|
 | `index.html`, `style.css`, `app.js` | The screening website |
-| `config.js` | Settings you edit (backend URL, exclusion reasons) |
+| `config.js` | Settings you edit (backend URL, exclusion reasons, criteria) |
+| `demo-records.js` | Eight fictional records for the public demo |
 | `apps-script/Code.gs`, `apps-script/appsscript.json` | Backend, pasted into Google Apps Script |
 | `sample-records.csv` | Example records for testing |
 
@@ -123,9 +124,14 @@ Send each reviewer the site URL and **their own** access code from the `Reviewer
 - **I / M / E** keys record Include / Maybe / Exclude. **← →** move between records. **N** jumps to the next unscreened record.
 - **Exclude** opens a list of exclusion reasons (set the list in `config.js`). Picking a reason saves the decision straight away; nothing is saved before that. **Esc** or Cancel closes the list without saving. With the list open, keys **1–9** pick the matching reason. The backend also refuses an Exclude without a reason.
 - **Maybe** opens a note box (the only place a note is written). A note explaining the uncertainty is required, and nothing is saved until one is written (**Ctrl/⌘ + Enter** or *Save Maybe*; **Esc** cancels). The backend also refuses a Maybe without a note.
+- **Layout:** on a wide screen (about 1000 px and up) the title spans the top, the abstract is on the left (a longer preview, still collapsible), and the decision buttons and criteria box sit on the right beside it. On narrower screens and phones everything stacks in one column: decision, criteria, abstract.
 - A collapsible **Inclusion & exclusion criteria** box sits between the decision buttons and the abstract. Its wording comes from `CRITERIA` in `config.js` (both the inclusion and exclusion criteria are pre-filled; an empty part is hidden). If your `config.js` has no `CRITERIA`, the built-in criteria are shown.
 - A reviewer can change an earlier decision. Every change is added to the `Decisions` log with a timestamp, and the latest one counts.
 - Optional keyword highlighting is stored only in the reviewer's own browser.
+
+## Public demo (no access code needed)
+
+The sign-in page has a **Try the demo** button, and `https://<username>.github.io/<repo>/?demo` opens it directly. The demo uses eight fictional records from `demo-records.js`, follows the same rules as the real site (exclusion reason and Maybe note required), and runs entirely in the browser: no request is made to the backend, nothing is saved, and the choices disappear when the tab is closed or **Exit demo** is pressed. Records D7 and D8 show what a third assessor sees. It works even before `APPS_SCRIPT_URL` is set. To turn it off, add `ENABLE_DEMO: false` to `config.js`; to change the records, edit `demo-records.js`.
 
 ## Seeing the results (independent person only)
 
