@@ -45,7 +45,7 @@ Create a new Google Sheet **with the independent person's Google account**. Do n
 **Screening → 1. Set up sheets** (approve the permissions the first time). This creates:
 
 - `Records`: one row per record
-- `Reviewers`: one row per assessor, with a randomly generated access code (it starts with `R1`, `R2` and `R3`) and a `status` column
+- `Reviewers`: one row per assessor, with a randomly generated access code (it starts with `R1`, `R2` and `R3`) and `status` and `max_records` columns
 - `Decisions`: the append-only log of every decision
 
 **Add all your assessors** to `Reviewers`: type a unique ID (`R4`, `R5`, …) and a name on each new row, then run **Screening → 2. Generate missing access codes**. Any number is fine.
@@ -62,6 +62,13 @@ Paste or import your records into `Records` with these columns:
 
 - **Automatic:** leave them blank and run **Screening → 3. Assign two assessors to unassigned records**. Each record gets two different assessors and the workload is kept even.
 - **By hand:** type the IDs yourself (for example `R1` and `R4`). You can mix both: records that already have an assignment are left alone.
+
+**Limiting an assessor's share (optional).** To stop someone being given too many records, type a limit in their `max_records` cell in `Reviewers`: a percentage such as `5%` (of **all** records) or a whole number of records above 1 such as `40`. It is rounded down. For example, with 400 records, `5%` means at most 20. Leave it blank for no limit. (Don't type a plain `1`: it is read as 100%.)
+
+- The limit counts everything the person holds, as first or third assessor, including records you assigned by hand.
+- It applies when menu items 3 and 4 assign automatically. Hand-typed assignments are never blocked.
+- Each record still gets two *different* assessors. If limits leave fewer than two assessors with room, those records stay unassigned and the message tells you how many. Raise a limit or add an assessor, then run item 3 again.
+- Limits only restrict the share; items 3 and 4 still keep the workload as even as the limits allow.
 
 Do this **before screening starts**. It never reassigns a record that already has decisions. If both cells are left blank and you never run the assignment, the record is screened by the first two active assessors in `Reviewers`.
 
@@ -150,7 +157,7 @@ Percent agreement and kappa describe the first two assessors only. A double Mayb
 
 - **Website:** replace the changed files in the GitHub repo. Keep your own `config.js`, which holds your web app URL.
 - **Backend:** paste the new `Code.gs` into Apps Script and reload the spreadsheet. Run **Screening → 1. Set up sheets** once to add any new columns (for example `status`) without touching your data. Then **Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy**. The URL stays the same. Choosing "New deployment" gives a different URL.
-- **Check the version:** open your web app URL in a browser. It shows the deployed version (currently `"version":"assign-8"`).
+- **Check the version:** open your web app URL in a browser. It shows the deployed version (currently `"version":"assign-9"`).
 
 ## Troubleshooting: assessors see the wrong records
 
